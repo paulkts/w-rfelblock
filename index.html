@@ -111,7 +111,7 @@ const C=[
 const PIPS={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
 const hint=c=>c.u?`nur ${c.n} zählen`:c.t==='fix'?`${c.v} Punkte`:'alle Augen zählen';
 const mini=v=>`<span class="mini" aria-hidden="true">${Array.from({length:9},(_,j)=>`<i class="${PIPS[v].includes(j)?'on':''}"></i>`).join('')}</span>`;
-const DEV=/[?&]net=local/.test(location.search)&&(location.search.match(/dev=(\w+)/)||[])[1];
+const DEV=(location.search.match(/[?&]dev=(\w+)/)||[])[1];
 const KEY='wuerfelblock-v1',PKEY='wuerfelblock-prefs'+(DEV?'-'+DEV:'');
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
